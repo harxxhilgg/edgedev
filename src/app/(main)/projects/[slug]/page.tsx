@@ -1,6 +1,9 @@
 import { projectData } from "@/components/data";
 import { Badge } from "@/components/ui/badge";
-import { DetailsLinkBtns, ViewAllProjectsButton } from "@/components/ui/projects/details-link-btns";
+import {
+  DetailsLinkBtns,
+  ViewAllProjectsButton,
+} from "@/components/ui/projects/details-link-btns";
 import { ProjectItem } from "@/components/ui/projects/project-item";
 import { RouterBackBtn } from "@/components/ui/projects/router-back-btn";
 import { Timeline } from "@/components/ui/projects/timeline";
@@ -11,7 +14,7 @@ import { notFound } from "next/navigation";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
-};
+}
 
 export default async function Page({ params }: PageProps) {
   const { slug } = await params;
@@ -46,7 +49,13 @@ export default async function Page({ params }: PageProps) {
 
       <div className="flex justify-start mt-4">
         <Badge variant={`${project.status === "Live" ? "default" : "outline"}`}>
-          {project.status === "Live" ? "Completed" : project.status === "Building" ? "In Development" : project.status === "Developed" ? "Developed" : "Not Specified"}
+          {project.status === "Live"
+            ? "Completed"
+            : project.status === "Building"
+              ? "In Development"
+              : project.status === "Developed"
+                ? "Developed"
+                : "Not Specified"}
         </Badge>
       </div>
 
@@ -56,7 +65,7 @@ export default async function Page({ params }: PageProps) {
         </h1>
 
         <p className="tracking-wide text-black/70 dark:text-white/70">
-          {project.details.description} {" "}
+          {project.details.description}{" "}
         </p>
 
         <div className="w-full mt-4">
@@ -71,21 +80,23 @@ export default async function Page({ params }: PageProps) {
 
         {hasNotes && (
           <blockquote className="flex items-center border border-orange-500/50 bg-orange-500/10 rounded-xl p-4 mb-4">
-            <p className="text-sm tracking-wide leading-5.25">{project.details.note}</p>
+            <p className="text-sm tracking-wide leading-5.25">
+              {project.details.note}
+            </p>
           </blockquote>
         )}
 
         <h2 className="mt-2 sm:mt-4 text-2xl sm:text-3xl font-semibold tracking-tight">
-          {project.title}: {" "}
+          {project.title}:{" "}
           <span className="tracking-normal">{project.details.tag}</span>
         </h2>
 
         <div className="mt-6 sm:mt-10">
-          <h2 className="mb-4 text-xl sm:text-2xl font-semibold">
-            Overview
-          </h2>
+          <h2 className="mb-4 text-xl sm:text-2xl font-semibold">Overview</h2>
 
-          <p className="text-secondary tracking-wide">{project.details.overview}</p>
+          <p className="text-secondary tracking-wide">
+            {project.details.overview}
+          </p>
         </div>
 
         {project.details.images && project.details.images.length > 0 && (
@@ -111,8 +122,7 @@ export default async function Page({ params }: PageProps) {
                 <p className="text-muted-foreground">
                   <span className="font-semibold text-foreground">
                     {item.title}
-                  </span>
-                  {" "}
+                  </span>{" "}
                   {item.description}
                 </p>
               </li>
@@ -126,16 +136,16 @@ export default async function Page({ params }: PageProps) {
               Why I Built This
             </h2>
 
-            <p className="text-secondary mb-6">{project.details.whyIBuiltTitle}</p>
+            <p className="text-secondary mb-6">
+              {project.details.whyIBuiltTitle}
+            </p>
 
             <ul className="space-y-4 ml-4 sm:ml-6">
               {project.details.whyIBuilt?.map((item, index) => (
                 <li key={index} className="flex gap-4">
                   <span className="mt-2 h-1.5 w-1.5 rounded-full bg-secondary/70 shrink-0" />
 
-                  <p className="text-secondary">
-                    {item.description}
-                  </p>
+                  <p className="text-secondary">{item.description}</p>
                 </li>
               ))}
             </ul>
@@ -143,18 +153,14 @@ export default async function Page({ params }: PageProps) {
         )}
 
         <div className="mt-6 sm:mt-10 space-y-4">
-          <h2 className="mb-4 text-xl sm:text-2xl font-semibold">
-            Tech Stack
-          </h2>
+          <h2 className="mb-4 text-xl sm:text-2xl font-semibold">Tech Stack</h2>
 
           <ul className="space-y-4 ml-4 sm:ml-6">
             {project.technologies?.map((item, index) => (
               <li key={index} className="flex gap-4">
                 <span className="mt-2 h-1.5 w-1.5 rounded-full bg-secondary/70 shrink-0" />
 
-                <p className="text-secondary">
-                  {item}
-                </p>
+                <p className="text-secondary">{item}</p>
               </li>
             ))}
           </ul>
@@ -171,9 +177,7 @@ export default async function Page({ params }: PageProps) {
                 <li key={index} className="flex gap-4">
                   <span className="mt-2 h-1.5 w-1.5 rounded-full bg-secondary/70 shrink-0" />
 
-                  <p className="text-secondary">
-                    {item.description}
-                  </p>
+                  <p className="text-secondary">{item.description}</p>
                 </li>
               ))}
             </ul>
@@ -186,7 +190,6 @@ export default async function Page({ params }: PageProps) {
           <ViewAllProjectsButton />
         </div>
       </div>
-
     </ProjectItem>
   );
 }

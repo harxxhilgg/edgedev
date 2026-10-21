@@ -2,7 +2,14 @@ import { experienceData } from "@/components/data";
 import { SocialButton } from "./social-btns";
 import { BodyBtn } from "../main/body-btn";
 import { Separator } from "@/components/ui/separator";
-import { FacebookLogoIcon, GlobeSimpleIcon, InstagramLogoIcon, LinkedinLogoIcon, XLogoIcon, YoutubeLogoIcon } from "@phosphor-icons/react";
+import {
+  FacebookLogoIcon,
+  GlobeSimpleIcon,
+  InstagramLogoIcon,
+  LinkedinLogoIcon,
+  XLogoIcon,
+  YoutubeLogoIcon,
+} from "@phosphor-icons/react";
 
 export function ExperienceItem() {
   // const totalExperiences = experienceData.length;
@@ -38,9 +45,7 @@ export function ExperienceItem() {
                   <div className="flex gap-0.5">
                     <SocialButton
                       icon={
-                        <GlobeSimpleIcon
-                          style={{ height: 18, width: 18 }}
-                        />
+                        <GlobeSimpleIcon style={{ height: 18, width: 18 }} />
                       }
                       url={item.website}
                       label="Website"
@@ -48,9 +53,7 @@ export function ExperienceItem() {
 
                     <SocialButton
                       icon={
-                        <LinkedinLogoIcon
-                          style={{ height: 18, width: 18 }}
-                        />
+                        <LinkedinLogoIcon style={{ height: 18, width: 18 }} />
                       }
                       url={item.linkedin}
                       label="LinkedIn"
@@ -58,11 +61,7 @@ export function ExperienceItem() {
 
                     {item.twitter && (
                       <SocialButton
-                        icon={
-                          <XLogoIcon
-                            style={{ height: 18, width: 18 }}
-                          />
-                        }
+                        icon={<XLogoIcon style={{ height: 18, width: 18 }} />}
                         url={item.twitter}
                         label="Twitter"
                       />
@@ -83,9 +82,7 @@ export function ExperienceItem() {
                     {item.facebook && (
                       <SocialButton
                         icon={
-                          <FacebookLogoIcon
-                            style={{ height: 18, width: 18 }}
-                          />
+                          <FacebookLogoIcon style={{ height: 18, width: 18 }} />
                         }
                         url={item.facebook}
                         label="Facebook"
@@ -95,9 +92,7 @@ export function ExperienceItem() {
                     {item.youtube && (
                       <SocialButton
                         icon={
-                          <YoutubeLogoIcon
-                            style={{ height: 18, width: 18 }}
-                          />
+                          <YoutubeLogoIcon style={{ height: 18, width: 18 }} />
                         }
                         url={item.youtube}
                         label="Youtube"

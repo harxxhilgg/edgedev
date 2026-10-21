@@ -28,12 +28,19 @@ export function AboutMe() {
           />
         </div>
 
-        <section aria-labelledby="about-me-heading" className="flex flex-col justify-between pt-4 sm:pt-2 pl-1 sm:pl-0 pb-1">
+        <section
+          aria-labelledby="about-me-heading"
+          className="flex flex-col justify-between pt-4 sm:pt-2 pl-1 sm:pl-0 pb-1"
+        >
           <div>
-            <h2 id="about-me-heading" className="text-2xl font-bold">Harshil Patel</h2>
+            <h2 id="about-me-heading" className="text-2xl font-bold">
+              Harshil Patel
+            </h2>
 
             <h3 className="text-[15px] leading-relaxed tracking-wide text-secondary pt-3">
-              I&apos;m a Frontend mobile and web developer, I love building products to solve real-world problems. I&apos;m specialized in building MVP&apos;s.
+              I&apos;m a Frontend mobile and web developer, I love building
+              products to solve real-world problems. I&apos;m specialized in
+              building MVP&apos;s.
             </h3>
           </div>
 
@@ -49,7 +56,7 @@ export function AboutMe() {
             </div>
           </div>
         </section>
-      </div >
+      </div>
     </>
   );
-};
+}

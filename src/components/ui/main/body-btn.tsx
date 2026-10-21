@@ -9,7 +9,14 @@ import {
 } from "@/components/ui/tooltip";
 import Link from "next/link";
 import { socials, techData } from "@/components/data";
-import { EnvelopeSimpleIcon, GithubLogoIcon, LinkedinLogoIcon, PaperPlaneTiltIcon, ReadCvLogoIcon, XLogoIcon } from "@phosphor-icons/react";
+import {
+  EnvelopeSimpleIcon,
+  GithubLogoIcon,
+  LinkedinLogoIcon,
+  PaperPlaneTiltIcon,
+  ReadCvLogoIcon,
+  XLogoIcon,
+} from "@phosphor-icons/react";
 
 type Props = {
   tech: string;
@@ -33,7 +40,7 @@ export function BodyBtn({ tech }: Props) {
             alt={item.tech}
             width={14}
             height={14}
-            style={{ width: '14px', height: '14px', objectFit: 'contain' }}
+            style={{ width: "14px", height: "14px", objectFit: "contain" }}
             className={`rounded-xs select-none ${item.tech === "Next.js" && "dark:invert"} ${item.tech === "Expo" && "dark:invert"} ${item.tech === "Socket.IO" && "dark:invert"} ${item.tech === "shadcn/ui" && "dark:invert"}`}
           />
           {item.tech}
@@ -63,14 +70,32 @@ export function TechStackBtn({ tech }: Props) {
           <Image
             src={item.icon}
             alt={item.tech}
-            width={item.tech === "Expo" ? 24 : item.tech === "Docker" ? 38 : item.tech === "shadcn/ui" ? 22 : item.tech === "mdx" ? 34 : 28}
+            width={
+              item.tech === "Expo"
+                ? 24
+                : item.tech === "Docker"
+                  ? 38
+                  : item.tech === "shadcn/ui"
+                    ? 22
+                    : item.tech === "mdx"
+                      ? 34
+                      : 28
+            }
             height={
-              item.tech === "Expo" ? 24 : item.tech === "Docker" ? 38 : item.tech === "shadcn/ui" ? 22 : item.tech === "mdx" ? 34 : 28
+              item.tech === "Expo"
+                ? 24
+                : item.tech === "Docker"
+                  ? 38
+                  : item.tech === "shadcn/ui"
+                    ? 22
+                    : item.tech === "mdx"
+                      ? 34
+                      : 28
             }
             style={{
               width: `${item.tech === "Expo" ? 24 : item.tech === "Docker" ? 38 : item.tech === "shadcn/ui" ? 22 : item.tech === "mdx" ? 34 : 28}px`,
               height: `${item.tech === "Expo" ? 24 : item.tech === "Docker" ? 38 : item.tech === "shadcn/ui" ? 22 : item.tech === "mdx" ? 34 : 28}px`,
-              objectFit: 'contain'
+              objectFit: "contain",
             }}
             className={`rounded-xs select-none ${item.tech === "Next.js" && "dark:invert"} ${item.tech === "Expo" && "dark:invert"} ${item.tech === "Express.js" && "dark:invert"} ${item.tech === "GitHub" && "dark:invert"} ${item.tech === "shadcn/ui" && "dark:invert"} ${item.tech === "mdx" && "dark:invert"} ${item.tech === "Vercel" && "invert dark:invert-0"}`}
           />
@@ -80,9 +105,7 @@ export function TechStackBtn({ tech }: Props) {
       <TooltipContent className="inline-flex gap-1 text-sm font-semibold">
         <p>{item.tech}</p>
 
-        {item.techDescription && (
-          <p>({item.techDescription})</p>
-        )}
+        {item.techDescription && <p>({item.techDescription})</p>}
       </TooltipContent>
     </Tooltip>
   );
@@ -91,16 +114,29 @@ export function TechStackBtn({ tech }: Props) {
 export function ResumeShareBtn() {
   return (
     <>
-      <Button variant="outline" className="cursor-pointer rounded-xl" sound asChild>
+      <Button
+        variant="outline"
+        className="cursor-pointer rounded-xl"
+        sound
+        asChild
+      >
         <Link href="/resume">
           <ReadCvLogoIcon style={{ height: 19, width: 19 }} weight="duotone" />
           Resume / CV
         </Link>
       </Button>
 
-      <Button variant="ghost" className="cursor-pointer rounded-xl" sound asChild>
+      <Button
+        variant="ghost"
+        className="cursor-pointer rounded-xl"
+        sound
+        asChild
+      >
         <Link href="/get-in-touch">
-          <PaperPlaneTiltIcon style={{ height: 18, width: 18 }} weight="duotone" />
+          <PaperPlaneTiltIcon
+            style={{ height: 18, width: 18 }}
+            weight="duotone"
+          />
           Get in Touch
         </Link>
       </Button>
@@ -229,7 +265,7 @@ export function ProjectTechStackBtn({ tech }: Props) {
             alt={item.tech}
             width={20}
             height={20}
-            style={{ width: '20px', height: '20px', objectFit: 'contain' }}
+            style={{ width: "20px", height: "20px", objectFit: "contain" }}
             className={`rounded-xs select-none ${item.tech === "Next.js" && "dark:invert"} ${item.tech === "Expo" && "dark:invert"} ${item.tech === "Express.js" && "dark:invert"} ${item.tech === "GitHub" && "dark:invert"} ${item.tech === "shadcn/ui" && "dark:invert"} ${item.tech === "mdx" && "dark:invert"} ${item.tech === "Vercel" && "invert&&dark:invert-0"}`}
           />
         </Button>
@@ -240,4 +276,4 @@ export function ProjectTechStackBtn({ tech }: Props) {
       </TooltipContent>
     </Tooltip>
   );
-};
+}

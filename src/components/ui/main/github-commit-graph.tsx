@@ -51,7 +51,20 @@ export async function CommitGraphContent() {
         currentSpan = {
           startIndex: weekIndex,
           weekCount: 1,
-          label: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][date.getUTCMonth()],
+          label: [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec",
+          ][date.getUTCMonth()],
         };
       } else if (currentSpan) {
         // Continue current span
@@ -69,8 +82,13 @@ export async function CommitGraphContent() {
 
     return (
       <div className="space-y-4">
-        <section aria-labelledby="activity-heading" className="flex items-center">
-          <h2 id="activity-heading" className="text-[22px] font-bold">GitHub Activity</h2>
+        <section
+          aria-labelledby="activity-heading"
+          className="flex items-center"
+        >
+          <h2 id="activity-heading" className="text-[22px] font-bold">
+            GitHub Activity
+          </h2>
         </section>
 
         <div className="px-4 py-3 rounded-lg bg-black/5 dark:bg-white/5">
@@ -144,7 +162,9 @@ export async function CommitGraphContent() {
   } catch (error) {
     return (
       <section aria-labelledby="activity-error-heading" className="space-y-4">
-        <h2 id="acitivity-error-heading" className="text-2xl font-semibold">Activity</h2>
+        <h2 id="acitivity-error-heading" className="text-2xl font-semibold">
+          Activity
+        </h2>
 
         <p className="text-red-500 text-sm">
           Failed to load contribution graph. Please try again later.

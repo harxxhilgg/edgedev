@@ -23,13 +23,13 @@ import {
 } from "../input-group";
 import { Button } from "../button";
 import { BsExclamationCircle } from "react-icons/bs";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "../tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger } from "../tooltip";
 import { sendContactMessage } from "@/app/actions";
-import { ArrowCounterClockwiseIcon, PaperPlaneTiltIcon, ShieldStarIcon } from "@phosphor-icons/react";
+import {
+  ArrowCounterClockwiseIcon,
+  PaperPlaneTiltIcon,
+  ShieldStarIcon,
+} from "@phosphor-icons/react";
 
 const contactFormSchema = z.object({
   name: z
@@ -61,30 +61,22 @@ export function ContactForm() {
     },
   });
 
-  const onSubmit = async (
-    data: z.infer<typeof contactFormSchema>
-  ) => {
-    toast.promise(
-      sendContactMessage(data),
-      {
-        loading: "Sending message...",
+  const onSubmit = async (data: z.infer<typeof contactFormSchema>) => {
+    toast.promise(sendContactMessage(data), {
+      loading: "Sending message...",
 
-        success: () => {
-          reset();
+      success: () => {
+        reset();
 
-          return "Message sent successfully!";
-        },
+        return "Message sent successfully!";
+      },
 
-        error: (error) => {
-          return (
-            error.message ||
-            "Failed to send message!"
-          );
-        },
+      error: (error) => {
+        return error.message || "Failed to send message!";
+      },
 
-        closeButton: true,
-      }
-    );
+      closeButton: true,
+    });
   };
 
   return (
@@ -177,7 +169,10 @@ export function ContactForm() {
                       autoComplete="off"
                       className="bg-input/30"
                     />
-                    <InputGroupAddon align="inline-end" className="absolute right-0">
+                    <InputGroupAddon
+                      align="inline-end"
+                      className="absolute right-0"
+                    >
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <BsExclamationCircle className="cursor-default" />

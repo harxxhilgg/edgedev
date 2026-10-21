@@ -3,7 +3,7 @@ import { hanken } from "../components/fonts";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { Analytics } from '@vercel/analytics/next';
+import { Analytics } from "@vercel/analytics/next";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

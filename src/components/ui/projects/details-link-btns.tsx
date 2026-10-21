@@ -6,10 +6,10 @@ import Link from "next/link";
 
 export function DetailsLinkBtns({
   website,
-  github
+  github,
 }: {
   website: string;
-  github: string
+  github: string;
 }) {
   return (
     <>
@@ -36,7 +36,7 @@ export function DetailsLinkBtns({
       )}
     </>
   );
-};
+}
 
 export function ViewAllProjectsButton() {
   return (
@@ -50,5 +50,5 @@ export function ViewAllProjectsButton() {
         View All Projects
       </Button>
     </Link>
-  )
-};
+  );
+}

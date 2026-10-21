@@ -21,7 +21,9 @@ export function ThemeToggle() {
           className="rounded-full cursor-pointer active:scale-90"
           onClick={() => setTheme(isDark ? "light" : "dark")}
         >
-          <div className={`transition-all duration-300 ${isDark ? "rotate-0 opacity-85" : "rotate-180"}`}>
+          <div
+            className={`transition-all duration-300 ${isDark ? "rotate-0 opacity-85" : "rotate-180"}`}
+          >
             <CircleHalfIcon style={{ height: 19, width: 19 }} />
           </div>
         </Button>

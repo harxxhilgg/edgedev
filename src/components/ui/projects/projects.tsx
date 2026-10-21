@@ -3,7 +3,12 @@
 import { projectData } from "@/components/data";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon, FunnelIcon, GithubLogoIcon, GlobeSimpleIcon } from "@phosphor-icons/react";
+import {
+  ArrowRightIcon,
+  FunnelIcon,
+  GithubLogoIcon,
+  GlobeSimpleIcon,
+} from "@phosphor-icons/react";
 import { Button } from "../button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../tooltip";
 import { ProjectTechStackBtn } from "../main/body-btn";
@@ -59,7 +64,7 @@ export function Project() {
                     setLoadedImages((prev) => ({
                       ...prev,
                       [item.id]: true,
-                    }))
+                    }));
                   }}
                   height={500}
                   width={500}
@@ -83,10 +88,12 @@ export function Project() {
                             onClick={(e) => {
                               e.preventDefault();
                               e.stopPropagation();
-                              window.open(item.website, "_blank")
+                              window.open(item.website, "_blank");
                             }}
                           >
-                            <GlobeSimpleIcon style={{ height: 18, width: 18 }} />
+                            <GlobeSimpleIcon
+                              style={{ height: 18, width: 18 }}
+                            />
                           </Button>
                         </TooltipTrigger>
 
@@ -106,7 +113,7 @@ export function Project() {
                             onClick={(e) => {
                               e.preventDefault();
                               e.stopPropagation();
-                              window.open(item.github, "_blank")
+                              window.open(item.github, "_blank");
                             }}
                           >
                             <GithubLogoIcon style={{ height: 18, width: 18 }} />
@@ -122,11 +129,15 @@ export function Project() {
                 </div>
 
                 {/* Description */}
-                <p className="text-sm line-clamp-3 text-secondary tracking-wide">{item.description || null}</p>
+                <p className="text-sm line-clamp-3 text-secondary tracking-wide">
+                  {item.description || null}
+                </p>
 
                 {/* Technologies map */}
                 <div>
-                  <h4 className="text-sm font-medium text-secondary mt-4 mb-1">Technologies</h4>
+                  <h4 className="text-sm font-medium text-secondary mt-4 mb-1">
+                    Technologies
+                  </h4>
 
                   <div className="-ml-2 line-clamp-1 text-secondary">
                     {item.technologies.map((tech) => (
@@ -138,22 +149,24 @@ export function Project() {
                 {/* Web Btn */}
                 <div className="flex justify-between items-center mt-4">
                   <p
-                    className={
-                      ` text-xs rounded-lg py-1 px-2 flex items-center gap-1.5 border-[.5px] tracking-wide
+                    className={` text-xs rounded-lg py-1 px-2 flex items-center gap-1.5 border-[.5px] tracking-wide
                         ${isLive && "bg-green-500/10"}
                         ${isBuilding && "bg-red-500/10"}
                         ${isDeveloped && "bg-blue-500/10"}
-                      `
-                    }
+                      `}
                   >
                     <span
-                      className={
-                        `h-2 w-2 rounded-full blink
-                        ${isLive ? "bg-green-500" : isBuilding ? "bg-red-500" : isDeveloped ? "bg-blue-500" : "bg-gray-500"}`
-                      }
+                      className={`h-2 w-2 rounded-full blink
+                        ${isLive ? "bg-green-500" : isBuilding ? "bg-red-500" : isDeveloped ? "bg-blue-500" : "bg-gray-500"}`}
                     />
 
-                    {isLive ? "Live" : isBuilding ? "Building" : isDeveloped ? "Developed" : null}
+                    {isLive
+                      ? "Live"
+                      : isBuilding
+                        ? "Building"
+                        : isDeveloped
+                          ? "Developed"
+                          : null}
                   </p>
 
                   <Link
@@ -172,10 +185,7 @@ export function Project() {
                 </div>
 
                 {/* Mobile Btn */}
-                <Link
-                  href={`/projects/${item.slug}`}
-                  className="sm:hidden"
-                >
+                <Link href={`/projects/${item.slug}`} className="sm:hidden">
                   <Button
                     variant="outline"
                     size="lg"
@@ -188,9 +198,9 @@ export function Project() {
                 </Link>
               </div>
             </article>
-          )
+          );
         })}
       </div>
     </>
   );
-};
+}

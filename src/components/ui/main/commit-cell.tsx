@@ -12,8 +12,23 @@ export function CommitCell({ day }: { day: ContributionDay }) {
     const date = new Date(dateString);
 
     // Use UTC to ensure consistent output on server and client
-    const weekday = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][date.getUTCDay()];
-    const month = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][date.getUTCMonth()];
+    const weekday = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][
+      date.getUTCDay()
+    ];
+    const month = [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+    ][date.getUTCMonth()];
     const dayNum = date.getUTCDate();
     const year = date.getUTCFullYear();
 
@@ -48,8 +63,12 @@ export function CommitCell({ day }: { day: ContributionDay }) {
       </TooltipTrigger>
 
       <TooltipContent>
-        <p className="font-semibold" suppressHydrationWarning>{contributionText}</p>
-        <p className="text-xs opacity-80" suppressHydrationWarning>{formatDate(day.date)}</p>
+        <p className="font-semibold" suppressHydrationWarning>
+          {contributionText}
+        </p>
+        <p className="text-xs opacity-80" suppressHydrationWarning>
+          {formatDate(day.date)}
+        </p>
       </TooltipContent>
     </Tooltip>
   );

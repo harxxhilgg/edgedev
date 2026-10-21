@@ -4,6 +4,10 @@ export const metadata: Metadata = {
   title: "Resume - Professional CV",
 };
 
-export default function ResumeLayout({ children }: { children: React.ReactNode }) {
+export default function ResumeLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return children;
-};
+}

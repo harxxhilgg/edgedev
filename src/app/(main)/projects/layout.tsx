@@ -4,6 +4,10 @@ export const metadata: Metadata = {
   title: "Projects - My Work & Personal Projects",
 };
 
-export default function ProjectLayout({ children }: { children: React.ReactNode }) {
+export default function ProjectLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return children;
-};
+}

@@ -27,11 +27,12 @@ export function HomeContent({ children }: { children?: ReactNode }) {
       className="w-full py-1 px-4 sm:py-3.5 sm:px-0 transition-all"
     >
       <section aria-labelledby="intro-heading">
-        <h1 id="intro-heading" className="mt-2 mb-7 flex flex-wrap items-center space-x-2 text-[23px] sm:text-2xl font-bold tracking-wide">
+        <h1
+          id="intro-heading"
+          className="mt-2 mb-7 flex flex-wrap items-center space-x-2 text-[23px] sm:text-2xl font-bold tracking-wide"
+        >
           <span>Hi, I&apos;m Harshil</span>{" "}
-
           <span className="hidden sm:block">—</span>
-
           {/* Rotating Text */}
           <span className="inline-flex min-w-80">
             <RotatingTextContainer
@@ -54,7 +55,9 @@ export function HomeContent({ children }: { children?: ReactNode }) {
 
         <p className="leading-loose tracking-wide text-black/70 dark:text-white/70">
           I build interactive mobile apps and web apps using
-          <span className="ml-0 sm:ml-2">{<BodyBtn tech="TypeScript" />} ,</span>
+          <span className="ml-0 sm:ml-2">
+            {<BodyBtn tech="TypeScript" />} ,
+          </span>
           <span> {<BodyBtn tech="Next.js" />} ,</span>
           <span> {<BodyBtn tech="Expo" />} ,</span>
           <span> {<BodyBtn tech="React" />} ,</span>
@@ -65,15 +68,12 @@ export function HomeContent({ children }: { children?: ReactNode }) {
           <span> {<BodyBtn tech="Node.js" />} ,</span>
           <span> {<BodyBtn tech="PostgreSQL" />} . </span>
           With a focus on
-
           <b className="text-black dark:text-white"> UI </b>
           Design. Enthusiastic about
-
           <b className="text-black dark:text-white"> Fullstack Development </b>
           with
-
-          <b className="text-black dark:text-white"> Next.js</b>,
-          driven by a keen eye for design.
+          <b className="text-black dark:text-white"> Next.js</b>, driven by a
+          keen eye for design.
         </p>
 
         {/* Resume GetInTouch Btn */}

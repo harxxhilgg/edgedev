@@ -12,4 +12,4 @@ export function ProjectItem({ children }: { children: React.ReactNode }) {
       {children}
     </motion.div>
   );
-};
+}

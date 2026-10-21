@@ -12,7 +12,10 @@ export default function Page() {
       className="w-full py-6 px-4 sm:px-0 transition-all"
     >
       <section aria-labelledby="projects-heading">
-        <h1 id="projects-heading" className="mt-4 sm:mt-10 text-center gap-x-2 text-2xl sm:text-3xl font-semibold tracking-tight">
+        <h1
+          id="projects-heading"
+          className="mt-4 sm:mt-10 text-center gap-x-2 text-2xl sm:text-3xl font-semibold tracking-tight"
+        >
           Projects
         </h1>
       </section>
@@ -25,10 +28,9 @@ export default function Page() {
 
       <p className="flex text-sm text-center text-muted-foreground items-start gap-2 mt-10">
         <span>
-          Some projects may take time to work due to API build processes, paused databases, or services waking up.
-          If you notice any issues, you can let me know via the{" "}
-          <ProjectsNoteBtn />
-          {" "}and I&apos;ll look into it.
+          Some projects may take time to work due to API build processes, paused
+          databases, or services waking up. If you notice any issues, you can
+          let me know via the <ProjectsNoteBtn /> and I will look into it.
         </span>
       </p>
     </motion.div>

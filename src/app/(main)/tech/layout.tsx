@@ -4,6 +4,10 @@ export const metadata: Metadata = {
   title: "Detailed Tech-Stack",
 };
 
-export default function TechStackLayout({ children }: { children: React.ReactNode }) {
+export default function TechStackLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return children;
-};
+}

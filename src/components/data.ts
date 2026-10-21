@@ -391,6 +391,143 @@ export type ProjectItem = {
 
 export const projectData: ProjectItem[] = [
   {
+    id: "a8f2d6c19b743e05f1a9c8372d60be4",
+    slug: "plotq",
+    image: "/projects/plotq-final.png",
+    alt: "PlotQ Landing Page Image",
+    status: "Live",
+    title: "PlotQ",
+    description:
+      "A full-stack movie and TV show tracking app built with Next.js, letting users discover titles, organize their watchlists, track viewing progress, and manage their collections with intuitive drag-and-drop interactions.",
+    website: "https://plotq.vercel.app",
+    github: "https://github.com/harxxhilgg/cinequeue",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Prisma",
+      "PostgreSQL",
+      "Supabase",
+      "Upstash Redis",
+      "TMDB API",
+      "Axios",
+      "Zustand",
+      "@dnd-kit",
+      "Lucide-React",
+    ],
+    details: {
+      description:
+        "PlotQ is a full-stack application for organizing movies and TV shows in one place. Users can discover titles through TMDB-powered search, add them to a personal collection, and manage their viewing progress across four categories: Watchlist, Watching, Upcoming, and Watched. The application combines Google authentication, a normalized PostgreSQL data model, Redis caching, and an interactive drag-and-drop board to deliver a responsive and persistent media-tracking experience.",
+      timeline: "1 Month",
+      role: "Full Stack",
+      team: "Solo",
+      tag: "a full-stack movie and TV show tracking app",
+      // note: "",
+      overview:
+        "A full-stack media management application built with Next.js App Router and TypeScript. It integrates TMDB for media discovery, Supabase Auth for Google OAuth, Prisma with PostgreSQL for persistent user collections, and Upstash Redis for API caching. The dashboard features a drag-and-drop board powered by dnd-kit, allowing users to organize and reorder titles while keeping their changes synchronized with the database.",
+      feature: [
+        {
+          title: "TMDB Powered Media Research:",
+          description:
+            "Integrates the TMDB API to search for movies and TV shows, display relevant titles and poster artwork, and add selected results directly to a personal collection.",
+        },
+        {
+          title: "Four-Category Media Board:",
+          description:
+            "Organizes titles into Watchlist, Watching, Upcoming, and Watched categories, providing a clear overview of what users want to watch, are currently watching, and have completed.",
+        },
+        {
+          title: "Four-Category Media Board:",
+          description:
+            "Organizes titles into Watchlist, Watching, Upcoming, and Watched categories, providing a clear overview of what users want to watch, are currently watching, and have completed.",
+        },
+        {
+          title: "Drag-and-Drop Organization:",
+          description:
+            "Uses dnd-kit to support interactive reordering within categories and moving titles between categories. Updated statuses and positions are persisted to PostgreSQL, with optimistic UI updates and error handling.",
+        },
+        {
+          title: "Google OAuth Authentication:",
+          description:
+            "Uses Supabase Auth and server-side session handling to authenticate users, protect dashboard access, and associate each personal collection with its authenticated user.",
+        },
+        {
+          title: "Normalized PostgreSQL Data Model:",
+          description:
+            "Separates canonical movie and TV show records from user-specific collection entries using Media and UserMedia models. This avoids duplicating shared media records across users and enforces uniqueness for user-media relationships.",
+        },
+        {
+          title: "Redis API Caching:",
+          description:
+            "Uses Upstash Redis to cache TMDB search results and the daily landing-page quote, reducing repeated external API requests and improving response efficiency.",
+        },
+        {
+          title: "Persistent Collections and Deletion:",
+          description:
+            "Persists user collections, viewing statuses, and item positions through Prisma and PostgreSQL. Includes item removal with confirmation and account deletion workflows.",
+        },
+        {
+          title: "Dynamic Quote of the Day:",
+          description:
+            "Integrates Dumb APIs to display a daily quote and author on the landing page, using Redis caching to avoid repeatedly fetching the same daily content.",
+        },
+        {
+          title: "Responsive UI and Feedback:",
+          description:
+            "Uses Tailwind CSS, shadcn/ui, Lucide icons, and toast notifications to deliver a consistent interface with interactive dialogs, loading states, destructive-action confirmations, and clear operation feedback.",
+        },
+      ],
+      whyIBuiltTitle:
+        "I built PlotQ to create a practical, full-stack application that combines external API integration, persistent data management, and polished interactive UI into a useful everyday product.",
+      whyIBuilt: [
+        {
+          description:
+            "To build a personal media tracker that makes organizing movies and TV shows more intuitive than maintaining separate lists.",
+        },
+        {
+          description:
+            "To gain practical experience integrating third-party APIs and using Redis to cache frequently requested data.",
+        },
+        {
+          description:
+            "To implement a normalized relational data model that separates shared media metadata from user-specific collection state.",
+        },
+        {
+          description:
+            "To build a responsive drag-and-drop interface with persistent ordering, optimistic updates, and error handling.",
+        },
+        {
+          description:
+            "To strengthen my understanding of authentication, server-side authorization, database operations, and production deployment using Next.js and Supabase.",
+        },
+      ],
+      futurePlans: [
+        {
+          description:
+            "Add detailed media pages with synopsis, release information, genres, ratings, and additional metadata from TMDB.",
+        },
+        {
+          description:
+            "Improve collection management with filtering, sorting, and more powerful search across saved titles.",
+        },
+        {
+          description:
+            "Add automated unit, integration, and end-to-end tests for authentication, media operations, drag-and-drop behavior, and persistence.",
+        },
+        {
+          description:
+            "Improve loading, empty, and error states while continuing to refine the dashboard's responsive design and accessibility.",
+        },
+        {
+          description:
+            "Explore additional media discovery features and ways to make tracking upcoming releases and seasons more useful.",
+        },
+      ],
+    },
+  },
+  {
     id: "7c3a91f0e8426bd1548fa9c2371d60be",
     slug: "protected-notepad",
     image: "/projects/protected-notepad-final.png",
