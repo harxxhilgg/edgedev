@@ -15,7 +15,7 @@ export const socials: SocialItem = {
   github: "https://github.com/harxxhilgg/",
   linkedin: "https://www.linkedin.com/in/harxxhilgg/",
   email: "harshilp046@gmail.com",
-  twitter: "https://x.com/harxxhilop",
+  twitter: "https://x.com/batterydefuser",
   instagram: "https://www.instagram.com/harshildrowns/",
   linktree: "https://linktr.ee/harxxhil.gg",
   steam: "https://steamcommunity.com/id/harxxhilgg/",
@@ -217,6 +217,46 @@ export const techData: TechItem[] = [
     url: "https://redis.io",
     icon: "/redis-icon.svg",
   },
+  {
+    tech: "Zustand",
+    url: "https://zustand-demo.pmnd.rs/",
+    icon: "/zustand-icon.svg",
+  },
+  {
+    tech: "Axios",
+    url: "https://axios-http.com/",
+    icon: "/axios-icon.svg",
+  },
+  {
+    tech: "React Router",
+    url: "https://reactrouter.com/",
+    icon: "/react-router-icon.svg",
+  },
+  {
+    tech: "Google Play Console",
+    url: "https://play.google.com/console/",
+    icon: "/google-play-console-icon.svg",
+  },
+  {
+    tech: "WXT",
+    url: "https://wxt.dev/",
+    icon: "/wxt-icon.svg",
+  },
+  {
+    tech: "Vitest",
+    url: "https://vitest.dev/",
+    icon: "/vitest-icon.svg",
+  },
+  {
+    tech: "Cloudflare Turnstile",
+    url: "https://www.cloudflare.com/application-services/products/turnstile/",
+    icon: "/cloudflare-icon.svg",
+  },
+  {
+    tech: "Bun",
+    url: "https://bun.sh/",
+    icon: "/bun-icon.svg",
+  },
 ];
 
 export type homeExperienceItem = {
@@ -375,6 +415,28 @@ export type ProjectDetails = {
   images?: string[];
 };
 
+export type SubProjectMetaItem = {
+  label: string;
+  value: string;
+};
+
+export type SubProjectItem = {
+  id: string;
+  slug: string;
+  image?: string;
+  alt?: string;
+  title: string;
+  tag?: string;
+  status: "Live" | "Building" | "Developed";
+  version?: string;
+  description: string;
+  website?: string;
+  github?: string;
+  meta?: SubProjectMetaItem[];
+  technologies: string[];
+  feature?: ProjectFeatureItem[];
+};
+
 export type ProjectItem = {
   id: string;
   slug: string;
@@ -387,9 +449,175 @@ export type ProjectItem = {
   github?: string;
   technologies: string[];
   details: ProjectDetails;
+  subProjects?: SubProjectItem[];
 };
 
 export const projectData: ProjectItem[] = [
+  {
+    id: "9b41e7d2a5c34f8190d6e23c481ab59f",
+    slug: "passsy",
+    image: "/projects/passsy-final.png",
+    alt: "Passsy Landing Page Image",
+    status: "Live",
+    title: "Passsy",
+    description:
+      "A privacy-focused password generator and AES-256-GCM encrypted vault built with Next.js and Supabase, paired with an official cross-browser extension for instant autofill.",
+    website: "https://passsy.vercel.app",
+    github: "https://github.com/harxxhilgg/passsy",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "Prisma",
+      "PostgreSQL",
+      "Supabase",
+      "Zustand",
+      "WXT",
+      "Cloudflare Turnstile",
+      "Vitest",
+      "React Testing Library",
+      "Axios",
+      "Bun",
+      "Base UI",
+      "Node.js crypto (AES-256-GCM)",
+    ],
+    details: {
+      description:
+        "Passsy is a privacy-focused password generator and encrypted cloud vault designed to keep credentials simple to generate, organize, and autofill across devices. Sensitive fields (password, email, and username) are encrypted server-side with AES-256-GCM before being stored in PostgreSQL, while the official Passsy browser extension brings domain-matched credentials and inline autofill straight to login forms.",
+      timeline: "1 Month",
+      role: "Full Stack",
+      team: "Solo",
+      tag: "a zero-knowledge encrypted password vault & browser extension",
+      note: "Passsy separates non-sensitive website domains (kept plaintext for fast indexing and host matching) from encrypted credentials (email, username, and password encrypted with AES-256-GCM using a unique 96-bit IV and 128-bit auth tag). The companion browser extension shares your active web session cookie so you never need to enter a separate master password in the browser.",
+      overview:
+        "Built with Next.js App Router, React 19, TypeScript, Prisma, and Supabase, Passsy combines an instant client-side password generator (usable without signing in) with an authenticated Google OAuth vault backed by PostgreSQL. Its companion WXT browser extension connects directly to Passsy's extension API routes, bringing one-click popup autofill, inline Shadow DOM credential pickers, and save/update prompts to Chrome, Brave, and Firefox.",
+      feature: [
+        {
+          title: "Instant Password Generator:",
+          description:
+            "Generate cryptographically strong passwords (6–100 characters) with toggles for numbers and symbols, live strength scoring, and one-click copy—even as a guest.",
+        },
+        {
+          title: "AES-256-GCM Encrypted Vault:",
+          description:
+            "Store, edit, pin, and delete credentials per authenticated user. Sensitive payloads are encrypted server-side with unique 96-bit IVs and 128-bit authentication tags before PostgreSQL persistence.",
+        },
+        {
+          title: "Extended Multi-Field Search & Pinning:",
+          description:
+            "Filter saved credentials across site names, emails, and usernames with bolded match highlighting, while pinned records float automatically to the top.",
+        },
+        {
+          title: "Import & Export (/import-export):",
+          description:
+            "Import auto-detected CSV or JSON exports (including browser password exports) with duplicate skipping, and export all or manually selected records as CSV or JSON.",
+        },
+        {
+          title: "Activity History (/activity):",
+          description:
+            "Review a searchable audit log of vault actions (saved, updated, deleted) with relative timestamps and clear-history controls.",
+        },
+        {
+          title: "Bot Protection & Favicon Resolution:",
+          description:
+            "Protects auth and vault endpoints with Cloudflare Turnstile and automatically resolves high-resolution site favicons with clean fallbacks.",
+        },
+      ],
+      whyIBuiltTitle:
+        "I built Passsy and its companion extension to create a fast, lightweight password manager I would actually use every day—combining real cryptographic storage with seamless browser integration.",
+      whyIBuilt: [
+        {
+          description:
+            "To implement authenticated AES-256-GCM encryption in Node.js while balancing fast domain search and secure credential storage.",
+        },
+        {
+          description:
+            "To design a cohesive ecosystem spanning a Next.js 16 web application and a cross-browser WXT extension communicating over session-authenticated APIs.",
+        },
+        {
+          description:
+            "To handle browser extension engineering challenges such as Shadow DOM style isolation, React-safe input dispatching, and host domain matching.",
+        },
+        {
+          description:
+            "To build production-grade workflows including CSV/JSON import-export, audit activity logging, Cloudflare Turnstile bot protection, and automated Vitest test suites.",
+        },
+      ],
+      futurePlans: [
+        {
+          description:
+            "Publish Passsy Extension to the Chrome Web Store and Firefox Add-ons (AMO) for one-click store installation.",
+        },
+        {
+          description:
+            "Explore client-side end-to-end key derivation (master passphrase / WebCrypto) for full zero-knowledge decryption in the browser.",
+        },
+        {
+          description:
+            "Add password health checks (weak, reused, or breached password detection) and TOTP 2FA code storage.",
+        },
+        {
+          description:
+            "Support keyboard shortcuts and passkey / WebAuthn management across web and extension.",
+        },
+      ],
+    },
+    subProjects: [
+      {
+        id: "4e8c12f9b3a74d608e51c92a7b30f114",
+        slug: "passsy-extension",
+        image: "/projects/passsy-extension-final.png",
+        alt: "Passsy Extension Popup Image",
+        title: "Passsy Extension",
+        tag: "Official cross-browser extension for domain-matched autofill & quick password generation",
+        status: "Live",
+        version: "v0.12.0",
+        description:
+          "Built with WXT (Manifest V3 for Chrome/Brave and MV2 for Firefox), Passsy Extension syncs with your active Passsy web session so credentials stay in sync without storing a local master password.",
+        website: "https://github.com/harxxhilgg/passsy-extension/releases",
+        github: "https://github.com/harxxhilgg/passsy-extension",
+        meta: [
+          { label: "Framework", value: "WXT (MV3 / MV2)" },
+          { label: "Browsers", value: "Chrome · Brave · Firefox" },
+          { label: "Auth Model", value: "Session-Synced" },
+        ],
+        technologies: [
+          "WXT",
+          "TypeScript",
+          "Tailwind CSS",
+          "Radix UI",
+          "Zustand",
+          "Axios",
+          "Shadow DOM",
+          "Happy DOM",
+          "Vitest",
+        ],
+        feature: [
+          {
+            title: "Session-Synced Auth & Caching:",
+            description:
+              "Reuses your Passsy HTTP-only session cookie via withCredentials and caches short-lived vault state in browser.storage.session.",
+          },
+          {
+            title: "Domain-Matched Popup Autofill:",
+            description:
+              "Automatically surfaces matching logins for the active tab's hostname (including sibling subdomains) and fills fields with React-safe native setters.",
+          },
+          {
+            title: "Inline Shadow DOM Autofill & Generator:",
+            description:
+              "Focus any login or signup input to reveal an isolated Shadow DOM P button with a keyboard-navigable credential picker and inline quick password generator.",
+          },
+          {
+            title: "Save & Update Login Prompts:",
+            description:
+              "Detects newly submitted or changed credentials on websites and offers one-click saving or updating straight back to your Passsy vault via POST/PATCH extension APIs.",
+          },
+        ],
+      },
+    ],
+  },
   {
     id: "a8f2d6c19b743e05f1a9c8372d60be4",
     slug: "plotq",
@@ -400,7 +628,7 @@ export const projectData: ProjectItem[] = [
     description:
       "A full-stack movie and TV show tracking app built with Next.js, letting users discover titles, organize their watchlists, track viewing progress, and manage their collections with intuitive drag-and-drop interactions.",
     website: "https://plotq.vercel.app",
-    github: "https://github.com/harxxhilgg/cinequeue",
+    github: "https://github.com/harxxhilgg/plotq",
     technologies: [
       "Next.js",
       "TypeScript",
@@ -537,7 +765,7 @@ export const projectData: ProjectItem[] = [
     description:
       "An encrypted, privacy-focused online notepad built with Next.js, allowing users to create and access password-protected notes through shareable slugs.",
     website: "https://protected-notepad.vercel.app",
-    github: "https://github.com/harxxhilgg/reusables-ex",
+    github: "https://github.com/harxxhilgg/protected-text",
     technologies: [
       "Next.js",
       "TypeScript",
@@ -1129,44 +1357,80 @@ export const languagesTechStack: DetailedTechStackItem[] = [
   "JavaScript",
   "TypeScript",
   "SQL",
+  "HTML",
+  "CSS",
 ];
 
 export const frontendTechStack: DetailedTechStackItem[] = [
   "React",
   "Next.js",
   "Vite",
-  "shadcn/ui",
+  "WXT",
   "Tailwind CSS",
+  "shadcn/ui",
+  "Base UI",
+  "Radix UI",
+  "Zustand",
+  "Redux Toolkit",
+  "React Router",
+  "React Hook Form",
+  "Zod",
+  "Axios",
+  "Framer Motion",
+  "GSAP",
+  "Three.js",
+  "@dnd-kit",
+  "nuqs",
+  "Recharts",
+  "CodeMirror",
 ];
 
 export const mobileTechStack: DetailedTechStackItem[] = [
   "React Native",
   "Expo",
   "Nativewind",
+  "Uniwind",
+  "MMKV",
 ];
 
 export const backendTechStack: DetailedTechStackItem[] = [
   "Node.js",
   "Express.js",
+  "Next.js Server Actions",
+  "Socket.IO",
+  "REST APIs",
+  "Node.js crypto (AES-256-GCM)",
+  "@noble/ciphers",
+  "Web Crypto API",
+  "Nodemailer",
 ];
 
 export const dbORMTechStack: DetailedTechStackItem[] = [
   "PostgreSQL",
   "MongoDB",
   "Redis",
+  "Upstash Redis",
   "Prisma",
   "Supabase",
+  "Firebase",
 ];
 
 export const testingTechStack: DetailedTechStackItem[] = [
+  "Vitest",
+  "Jest",
   "React Testing Library",
+  "Happy DOM",
   "Postman",
 ];
 
 export const devOpsTechStack: DetailedTechStackItem[] = [
-  "Docker",
   "Vercel",
+  "Cloudflare Turnstile",
+  "Docker",
   "Google Cloud Console",
+  "Google Play Console",
+  "Expo Application Services (EAS)",
+  "Bun",
 ];
 
 export const versionControlTechStack: DetailedTechStackItem[] = [
@@ -1174,9 +1438,14 @@ export const versionControlTechStack: DetailedTechStackItem[] = [
   "GitHub",
 ];
 
-export const designContentTechStack: DetailedTechStackItem[] = ["Figma", "MDX"];
+export const designContentTechStack: DetailedTechStackItem[] = [
+  "Figma",
+  "MDX",
+  "Lucide React",
+];
 
 export const developmentEnvironemnt: DetailedTechStackItem[] = [
   "VS Code",
+  "Cursor",
   "Linux",
 ];

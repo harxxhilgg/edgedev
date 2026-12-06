@@ -1,6 +1,6 @@
 "use client";
 
-import { projectData } from "@/components/data";
+import { ProjectItem, projectData } from "@/components/data";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -14,6 +14,27 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "../tooltip";
 import { ProjectTechStackBtn } from "../main/body-btn";
 import { useState } from "react";
 import { Skeleton } from "../skeleton";
+
+const STATUS_STYLES: Record<
+  ProjectItem["status"],
+  { pill: string; interactive: string; dot: string }
+> = {
+  Live: {
+    pill: "border-green-500/35 bg-green-500/10",
+    interactive: "hover:bg-green-500/20 hover:border-green-500/60",
+    dot: "bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.85)]",
+  },
+  Building: {
+    pill: "border-red-500/35 bg-red-500/10",
+    interactive: "hover:bg-red-500/20 hover:border-red-500/60",
+    dot: "bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.85)]",
+  },
+  Developed: {
+    pill: "border-blue-500/35 bg-blue-500/10",
+    interactive: "hover:bg-blue-500/20 hover:border-blue-500/60",
+    dot: "bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.85)]",
+  },
+};
 
 export function Project() {
   const totalProjects = projectData.length;
@@ -39,9 +60,11 @@ export function Project() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-6">
         {projectData.map((item) => {
-          const isLive = item!.status === "Live";
-          const isBuilding = item!.status === "Building";
-          const isDeveloped = item!.status === "Developed";
+          const isLive = item.status === "Live";
+          const statusStyle = STATUS_STYLES[item.status];
+          const statusUrl = isLive
+            ? item.website || item.github
+            : item.github || item.website;
 
           return (
             <article
@@ -74,10 +97,25 @@ export function Project() {
 
               <div className="w-full px-5 pt-5 pb-5 sm:pb-2 space-y-3">
                 {/* Title and Icons */}
-                <div className="flex justify-between items-center">
-                  <h3 className="text-lg font-semibold">{item.title}</h3>
+                <div className="flex justify-between items-center gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <h3 className="text-lg font-semibold truncate">
+                      {item.title}
+                    </h3>
 
-                  <div className="inline-flex">
+                    {item.subProjects && item.subProjects.length > 0 && (
+                      <span className="text-[11px] font-medium px-2 py-0.5 rounded-full border text-secondary bg-zinc-100/70 dark:bg-zinc-800/70 shrink-0">
+                        +{" "}
+                        {item.subProjects.length === 1
+                          ? item.subProjects[0].title
+                              .replace(item.title, "")
+                              .trim() || "Sub-project"
+                          : `${item.subProjects.length} Sub-projects`}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="inline-flex shrink-0">
                     {item.website && (
                       <Tooltip>
                         <TooltipTrigger asChild>
@@ -148,26 +186,33 @@ export function Project() {
 
                 {/* Web Btn */}
                 <div className="flex justify-between items-center mt-4">
-                  <p
-                    className={` text-xs rounded-lg py-1 px-2 flex items-center gap-1.5 border-[.5px] tracking-wide
-                        ${isLive && "bg-green-500/10"}
-                        ${isBuilding && "bg-red-500/10"}
-                        ${isDeveloped && "bg-blue-500/10"}
-                      `}
-                  >
+                  {statusUrl ? (
+                    <a
+                      href={statusUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={
+                        isLive
+                          ? `Open ${item.title}`
+                          : `View ${item.title} source on GitHub`
+                      }
+                      className={`inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-full border tracking-wide transition-colors ${statusStyle.pill} ${statusStyle.interactive}`}
+                    >
+                      <span
+                        className={`h-2 w-2 rounded-full blink ${statusStyle.dot}`}
+                      />
+                      <span>{item.status}</span>
+                    </a>
+                  ) : (
                     <span
-                      className={`h-2 w-2 rounded-full blink
-                        ${isLive ? "bg-green-500" : isBuilding ? "bg-red-500" : isDeveloped ? "bg-blue-500" : "bg-gray-500"}`}
-                    />
-
-                    {isLive
-                      ? "Live"
-                      : isBuilding
-                        ? "Building"
-                        : isDeveloped
-                          ? "Developed"
-                          : null}
-                  </p>
+                      className={`inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-full border tracking-wide ${statusStyle.pill}`}
+                    >
+                      <span
+                        className={`h-2 w-2 rounded-full blink ${statusStyle.dot}`}
+                      />
+                      <span>{item.status}</span>
+                    </span>
+                  )}
 
                   <Link
                     href={`/projects/${item.slug}`}

@@ -10,9 +10,39 @@ import {
   languagesTechStack,
   mobileTechStack,
   testingTechStack,
+  versionControlTechStack,
 } from "@/components/data";
 import { Separator } from "@/components/ui/separator";
 import { motion } from "framer-motion";
+
+const TECH_SECTIONS = [
+  {
+    id: "languages",
+    title: "Programming Languages",
+    items: languagesTechStack,
+  },
+  {
+    id: "frontend",
+    title: "Frontend Frameworks & Libraries",
+    items: frontendTechStack,
+  },
+  { id: "mobile", title: "Mobile Development", items: mobileTechStack },
+  { id: "backend", title: "Backend Development", items: backendTechStack },
+  { id: "databases", title: "Databases & ORM", items: dbORMTechStack },
+  { id: "testing", title: "Testing & API Tools", items: testingTechStack },
+  { id: "devops", title: "DevOps & Cloud", items: devOpsTechStack },
+  {
+    id: "versioncontrol",
+    title: "Version Control & Collaboration",
+    items: versionControlTechStack,
+  },
+  { id: "design", title: "Design & Content", items: designContentTechStack },
+  {
+    id: "devenvironment",
+    title: "Development Environment",
+    items: developmentEnvironemnt,
+  },
+];
 
 export default function Page() {
   return (
@@ -32,192 +62,30 @@ export default function Page() {
 
       <Separator orientation="horizontal" className="my-10" />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-        <section aria-labelledby="languages">
-          <h2 id="languages" className="font-semibold text-lg leading-loose">
-            Programming Languages
-          </h2>
-
-          <ul className="space-y-2 mt-2 ml-4 sm:ml-6">
-            {languagesTechStack.map((tech) => (
-              <li key={tech} className="flex gap-4">
-                <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-secondary/70 shrink-0" />
-
-                <p className="text-muted-foreground">
-                  <span className="text-primary text-sm">{tech}</span>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section aria-labelledby="frontend">
-          <h2 id="frontend" className="font-semibold text-lg leading-loose">
-            Frontend Frameworks & Libraries
-          </h2>
-
-          <ul className="space-y-2 mt-2 ml-4 sm:ml-6">
-            {frontendTechStack.map((tech) => (
-              <li key={tech} className="flex gap-4">
-                <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-secondary/70 shrink-0" />
-
-                <p className="text-muted-foreground">
-                  <span className="text-primary text-sm">{tech}</span>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section aria-labelledby="mobile">
-          <h2 id="mobile" className="font-semibold text-lg leading-loose">
-            Mobile Development
-          </h2>
-
-          <ul className="space-y-2 mt-2 ml-4 sm:ml-6">
-            {mobileTechStack.map((tech) => (
-              <li key={tech} className="flex gap-4">
-                <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-secondary/70 shrink-0" />
-
-                <p className="text-muted-foreground">
-                  <span className="text-primary text-sm">{tech}</span>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section aria-labelledby="backend">
-          <h2 id="backend" className="font-semibold text-lg leading-loose">
-            Backend Development
-          </h2>
-
-          <ul className="space-y-2 mt-2 ml-4 sm:ml-6">
-            {backendTechStack.map((tech) => (
-              <li key={tech} className="flex gap-4">
-                <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-secondary/70 shrink-0" />
-
-                <p className="text-muted-foreground">
-                  <span className="text-primary text-sm">{tech}</span>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section aria-labelledby="databases">
-          <h2 id="databases" className="font-semibold text-lg leading-loose">
-            Databases & ORM
-          </h2>
-
-          <ul className="space-y-2 mt-2 ml-4 sm:ml-6">
-            {dbORMTechStack.map((tech) => (
-              <li key={tech} className="flex gap-4">
-                <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-secondary/70 shrink-0" />
-
-                <p className="text-muted-foreground">
-                  <span className="text-primary text-sm">{tech}</span>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section aria-labelledby="testing">
-          <h2 id="testing" className="font-semibold text-lg leading-loose">
-            Testing & API Tools
-          </h2>
-
-          <ul className="space-y-2 mt-2 ml-4 sm:ml-6">
-            {testingTechStack.map((tech) => (
-              <li key={tech} className="flex gap-4">
-                <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-secondary/70 shrink-0" />
-
-                <p className="text-muted-foreground">
-                  <span className="text-primary text-sm">{tech}</span>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section aria-labelledby="devops">
-          <h2 id="devops" className="font-semibold text-lg leading-loose">
-            DevOps & Cloud
-          </h2>
-
-          <ul className="space-y-2 mt-2 ml-4 sm:ml-6">
-            {devOpsTechStack.map((tech) => (
-              <li key={tech} className="flex gap-4">
-                <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-secondary/70 shrink-0" />
-
-                <p className="text-muted-foreground">
-                  <span className="text-primary text-sm">{tech}</span>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section aria-labelledby="versioncontrol">
-          <h2
-            id="versioncontrol"
-            className="font-semibold text-lg leading-loose"
+      <div className="columns-1 md:columns-2 gap-10 space-y-10">
+        {TECH_SECTIONS.map((section) => (
+          <section
+            key={section.id}
+            aria-labelledby={section.id}
+            className="break-inside-avoid"
           >
-            Version Control & Collaboration
-          </h2>
+            <h2 id={section.id} className="font-semibold text-lg leading-loose">
+              {section.title}
+            </h2>
 
-          <ul className="space-y-2 mt-2 ml-4 sm:ml-6">
-            {designContentTechStack.map((tech) => (
-              <li key={tech} className="flex gap-4">
-                <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-secondary/70 shrink-0" />
+            <ul className="space-y-2 mt-2 ml-4 sm:ml-6">
+              {section.items.map((tech) => (
+                <li key={tech} className="flex gap-4">
+                  <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-secondary/70 shrink-0" />
 
-                <p className="text-muted-foreground">
-                  <span className="text-primary text-sm">{tech}</span>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section aria-labelledby="design">
-          <h2 id="design" className="font-semibold text-lg leading-loose">
-            Design & Content
-          </h2>
-
-          <ul className="space-y-2 mt-2 ml-4 sm:ml-6">
-            {designContentTechStack.map((tech) => (
-              <li key={tech} className="flex gap-4">
-                <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-secondary/70 shrink-0" />
-
-                <p className="text-muted-foreground">
-                  <span className="text-primary text-sm">{tech}</span>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section aria-labelledby="devenvironment">
-          <h2
-            id="devenvironment"
-            className="font-semibold text-lg leading-loose"
-          >
-            Development Environment
-          </h2>
-
-          <ul className="space-y-2 mt-2 ml-4 sm:ml-6">
-            {developmentEnvironemnt.map((tech) => (
-              <li key={tech} className="flex gap-4">
-                <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-secondary/70 shrink-0" />
-
-                <p className="text-muted-foreground">
-                  <span className="text-primary text-sm">{tech}</span>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
+                  <p className="text-muted-foreground">
+                    <span className="text-primary text-sm">{tech}</span>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </div>
     </motion.div>
   );

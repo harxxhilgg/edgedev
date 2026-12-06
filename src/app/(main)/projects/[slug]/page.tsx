@@ -8,6 +8,7 @@ import { ProjectItem } from "@/components/ui/projects/project-item";
 import { RouterBackBtn } from "@/components/ui/projects/router-back-btn";
 import { Timeline } from "@/components/ui/projects/timeline";
 import { ImageCarousel } from "@/components/ui/projects/image-carousel";
+import { SubProjectSection } from "@/components/ui/projects/sub-project-card";
 import { Separator } from "@/components/ui/separator";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -129,6 +130,10 @@ export default async function Page({ params }: PageProps) {
             ))}
           </ul>
         </div>
+
+        {project.subProjects && project.subProjects.length > 0 && (
+          <SubProjectSection subProjects={project.subProjects} />
+        )}
 
         {hasWhyIBuiltThis && (
           <div className="mt-6 sm:mt-10 space-y-4">
