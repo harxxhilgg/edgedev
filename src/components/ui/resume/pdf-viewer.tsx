@@ -4,8 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import { DownloadSimpleIcon } from "@phosphor-icons/react";
 import { Button } from "../button";
-import "react-pdf/dist/Page/AnnotationLayer.css";
-
+import { ResumePageSkeleton } from "./resume-skeleton";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 
@@ -15,25 +14,28 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
 ).toString();
 
 export default function PdfViewer() {
-  const wrapperRef = useRef<HTMLDivElement | null>(null);
-  const [pageWidth, setPageWidth] = useState<number>(520);
+  const pdfBoxRef = useRef<HTMLDivElement | null>(null);
+  const [pageWidth, setPageWidth] = useState<number>(0);
 
   useEffect(() => {
-    const updateWidth = () => {
-      const containerWidth = wrapperRef.current?.clientWidth ?? 0;
-      const w = Math.min(containerWidth, 800);
+    const el = pdfBoxRef.current;
+    if (!el) return;
 
-      setPageWidth(w);
+    const updateWidth = () => {
+      const w = Math.min(el.clientWidth, 800);
+      if (w > 0) setPageWidth(w);
     };
 
     updateWidth();
-    window.addEventListener("resize", updateWidth);
-    return () => window.removeEventListener("resize", updateWidth);
+
+    const observer = new ResizeObserver(updateWidth);
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <div ref={wrapperRef} className="w-full flex justify-center">
-      <div className="rounded-3xl p-1.5 border border-black/10 bg-zinc-950/5 dark:bg-white/5 dark:border-white/15">
+    <div className="w-full flex justify-center">
+      <div className="w-full max-w-200 rounded-3xl p-1.5 border border-black/10 bg-zinc-950/5 dark:bg-white/5 dark:border-white/15">
         <div className="flex items-center justify-between px-3 pt-0.5 pb-2">
           <span className="text-sm leading-none font-mono text-secondary truncate">
             Harshil_Patel_Resume.pdf
@@ -56,23 +58,31 @@ export default function PdfViewer() {
           </Button>
         </div>
 
-        <div className="rounded-2xl overflow-hidden shadow-xs dark:shadow-none">
-          <Document
-            file="/Harshil_Patel_Resume.pdf"
-            loading={
-              <p className="p-4 text-sm text-black/60 dark:text-white/60"></p>
-            }
-            error={
-              <p className="p-4 text-sm text-red-500">Failed to load Resume</p>
-            }
-          >
-            <Page
-              pageNumber={1}
-              width={pageWidth}
-              renderTextLayer={false}
-              renderAnnotationLayer={true}
-            />
-          </Document>
+        <div
+          ref={pdfBoxRef}
+          className="w-full rounded-2xl overflow-hidden shadow-xs dark:shadow-none"
+        >
+          {pageWidth === 0 ? (
+            <ResumePageSkeleton />
+          ) : (
+            <Document
+              file="/Harshil_Patel_Resume.pdf"
+              loading={<ResumePageSkeleton />}
+              error={
+                <p className="p-4 text-sm text-red-500">
+                  Failed to load Resume
+                </p>
+              }
+            >
+              <Page
+                pageNumber={1}
+                width={pageWidth}
+                loading={<ResumePageSkeleton />}
+                renderTextLayer={false}
+                renderAnnotationLayer={true}
+              />
+            </Document>
+          )}
         </div>
       </div>
     </div>
